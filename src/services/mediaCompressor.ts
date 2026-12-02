@@ -42,7 +42,7 @@ export interface CompressionResult {
 let ffmpegInstance: FFmpeg | null = null;
 let ffmpegLoadPromise: Promise<FFmpeg> | null = null;
 
-async function getLoadedFFmpeg(
+export async function getLoadedFFmpeg(
   onProgress?: (p: CompressionProgress) => void
 ): Promise<FFmpeg> {
   if (ffmpegInstance && ffmpegInstance.loaded) {

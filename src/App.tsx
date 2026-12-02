@@ -31,8 +31,8 @@ const NAV_ITEMS: Array<{
   },
   {
     id: 'enhancer',
-    label: 'تحسين 300 DPI & PDF',
-    mobileLabel: '300 DPI & PDF',
+    label: 'تحسين الجودة',
+    mobileLabel: 'تحسين الجودة',
     icon: Sparkles,
   },
 ];
