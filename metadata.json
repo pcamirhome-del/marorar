@@ -1,0 +1,6 @@
+{
+  "name": "نقاء ميديا برو | Naqaa Media Pro",
+  "description": "تطبيق ويب تقدمي يعمل بالكامل دون إنترنت لفلترة الصور المكررة، وضغط الفيديو والصور باحترافية، وتحسين الصور بدقة 300 DPI وتصديرها بصيغة PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

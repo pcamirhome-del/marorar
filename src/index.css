@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@import "@fontsource/cairo/400.css";
+@import "@fontsource/cairo/600.css";
+@import "@fontsource/cairo/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+@layer base {
+  html {
+    font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    color-scheme: dark;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: linear-gradient(145deg, #060d1f 0%, #091530 48%, #0c1e3e 100%);
+    background-attachment: fixed;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+.font-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.fluent-acrylic {
+  background: rgba(15, 35, 70, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.fluent-acrylic-strong {
+  background: rgba(10, 24, 52, 0.78);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+/* Windows 10 Fluent Reveal Hover Effect */
+.fluent-reveal {
+  position: relative;
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --rx: 50%;
+  --ry: 50%;
+}
+
+.fluent-reveal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  background: radial-gradient(
+    220px circle at var(--rx) var(--ry),
+    rgba(56, 189, 248, 0.22),
+    rgba(0, 168, 255, 0.06) 45%,
+    transparent 75%
+  );
+}
+
+.fluent-reveal:hover::before,
+.fluent-reveal:focus-visible::before {
+  opacity: 1;
+}
+
+.fluent-reveal:hover,
+.fluent-reveal:focus-visible {
+  border-color: rgba(56, 189, 248, 0.72);
+  box-shadow: 0 0 18px rgba(0, 168, 255, 0.45);
+}
+
+.fluent-reveal:active {
+  transform: scale(0.99);
+}
+
+/* Custom Range Slider for Mobile & Desktop Touch */
+input[type="range"].fluent-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].fluent-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.22);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+input[type="range"].fluent-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #38bdf8;
+  border: 2px solid #e0f2fe;
+  box-shadow: 0 0 12px rgba(0, 168, 255, 0.65);
+  margin-top: -9px;
+}
+
+input[type="range"].fluent-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.22);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+input[type="range"].fluent-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #38bdf8;
+  border: 2px solid #e0f2fe;
+  box-shadow: 0 0 12px rgba(0, 168, 255, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluent-reveal,
+  .fluent-reveal::before {
+    transition: none !important;
+  }
+}
